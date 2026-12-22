@@ -1,0 +1,64 @@
+# ExpMerge 2.0 - merge nearby experience orbs into one, total XP is preserved.
+
+# How orbs are grouped: RADIUS (nearby), CHUNK (same chunk), WORLD (whole world)
+merge-mode: RADIUS
+
+# Grouping distance in blocks (RADIUS mode only)
+merge-radius: 5.0
+
+# A group needs at least this many orbs before it gets merged
+min-orbs: 2
+
+# Orbs below this XP value are ignored
+min-orb-exp: 1
+
+# Orbs with more XP than this are left alone; 0 disables the limit
+max-orb-exp: 0
+
+# Upper bound for one group, keeps a single merge from swallowing hundreds of orbs
+max-group-size: 128
+
+# Hard limits per scan so a scan can never stall the server
+max-groups-per-cycle: 200
+max-millis-per-cycle: 8
+
+# Scan interval in ticks (20 ticks = 1 second)
+check-interval: 20
+
+# Skip worlds without players
+skip-empty-worlds: true
+
+# Only these worlds are processed; empty list = every world
+enabled-worlds: []
+# Worlds that are never processed
+disabled-worlds: []
+
+# Animation: the orbs fly into the target orb before being absorbed
+enable-animation: true
+# Pull speed in blocks per tick (roughly)
+animation-speed: 0.2
+# Give up the animation after this many ticks and absorb instantly
+max-animation-tick: 60
+
+# A single orb holds at most this much XP; bigger totals are split into extra orbs, 0 = never split
+max-single-orb-exp: 32767
+
+# Feedback on merge: NONE / PARTICLE / SOUND / BOTH
+merge-effect: PARTICLE
+particle-count: 8
+sound: "entity.experience_orb.pickup"
+sound-volume: 0.3
+sound-pitch: 1.4
+
+# Ignore orbs with a custom name (usually tagged by other plugins)
+ignore-custom-name: true
+
+# Show a small action bar message to nearby players
+notify-player: true
+notify-message: "&b+{exp} XP"
+
+# Message shown by /xpm reload
+reload-message: "&a经验球合并插件配置已重载！"
+
+# Player-facing language: zh / en / auto
+language: zh

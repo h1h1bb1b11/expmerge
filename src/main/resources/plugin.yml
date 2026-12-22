@@ -1,0 +1,16 @@
+name: ExpMerge
+version: '2.0.0'
+main: com.expmerge.ExpMergePlugin
+api-version: '1.21'
+description: Merge nearby experience orbs into one while keeping the total XP.
+author: ExpMerge
+folia-supported: false
+commands:
+  xpm:
+    description: ExpMerge command
+    usage: /xpm help
+    aliases: [expmerge, xpmerge]
+permissions:
+  expmerge.admin:
+    description: Full access to ExpMerge commands
+    default: op
